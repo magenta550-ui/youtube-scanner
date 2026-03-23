@@ -3,10 +3,11 @@
   "version": "2.0.0",
   "description": "YouTube Channel Scanner Desktop App",
   "main": "electron/main.js",
+  "type": "module",
   "scripts": {
-    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "build": "vite build && electron-builder --win",
-    "build:linux": "vite build && electron-builder --linux",
+    "dev": "concurrently \"vite\" \"node server.js\"",
+    "server": "node server.js",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "build": {
@@ -37,8 +38,11 @@
     }
   },
   "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "xml2js": "^0.6.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.0",
